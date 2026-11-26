@@ -98,12 +98,32 @@ mvn package alka:deploy -Dalka.home=&lt;the folder "home" of the package&gt;</co
   <p>The engine and the Studio come as a package and are free for noncommercial use (PolyForm Noncommercial 1.0.0, with a few added terms). For commercial use, <a href="https://github.com/LejlaO/alka/issues">open an issue</a> and ask.</p>
 </section>
 
+<section id="contact">
+  <h2>Contact</h2>
+  <p>A question, or you want to use Alka commercially? Write here. For a bug or an idea, <a href="https://github.com/LejlaO/alka/issues">an issue on GitHub</a> is better, because others can read the answer too.</p>
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="447f5ec1-8767-4c3e-947c-3c83e384eba1">
+    <input type="hidden" name="subject" value="Message from alkadev.com">
+    <input type="hidden" name="from_name" value="alkadev.com">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="cf-name">Name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required>
+    <label for="cf-email">E-mail</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required>
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="6" required></textarea>
+    <p class="send"><button class="btn primary" type="submit">Send</button><span id="cf-status" role="status"></span></p>
+    <p class="note">The message is sent by Web3Forms to my e-mail. This page keeps nothing.</p>
+  </form>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Lejla Omerovic</span>
     <nav aria-label="Links">
+      <a href="#contact">Contact</a>
       <a href="https://github.com/LejlaO/alka">GitHub</a>
       <a href="https://github.com/LejlaO/alka/tree/main/docs">Docs</a>
       <a href="https://central.sonatype.com/namespace/com.alkadev">Maven Central</a>
@@ -111,6 +131,27 @@ mvn package alka:deploy -Dalka.home=&lt;the folder "home" of the package&gt;</co
     </nav>
   </div>
 </footer>
+
+<script>
+// Sends the form without leaving the page. Without JavaScript the form still works: it is a normal post.
+(function () {
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('cf-status');
+  if (!form || !window.fetch) return;
+  var failed = 'It did not work. Please open an issue on GitHub instead.';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Sending...';
+    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.success) { form.reset(); status.textContent = 'Thank you, the message is sent.'; }
+        else { status.textContent = failed; }
+      })
+      .catch(function () { status.textContent = failed; });
+  });
+})();
+</script>
 
 </body>
 </html>

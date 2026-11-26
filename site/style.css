@@ -66,9 +66,18 @@ pre code { background: none; padding: 0; font-size: inherit; }
 p code, li code { overflow-wrap: anywhere; }
 .k { color: #e6a85c; } .c { color: #9c8a78; } .s { color: #b9c97a; }
 
+form label { display: block; font-weight: 600; font-size: 16px; margin: 16px 0 4px; }
+form input[type=text], form input[type=email], form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+form textarea { resize: vertical; }
+button.btn { font: 600 16px var(--sans); cursor: pointer; }
+.send { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 8px; }
+#cf-status { color: var(--ink2); font-size: 16px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 ol { padding-left: 24px; }
 li { margin: 0 0 14px; }
 
 footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--ink2); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; }
-footer nav { margin-left: auto; }
+footer nav { margin-left: auto; flex-wrap: wrap; gap: 8px 22px; }
+@media (max-width: 520px) { footer nav { margin-left: 0; gap: 8px 18px; } }
