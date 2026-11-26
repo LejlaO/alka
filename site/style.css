@@ -68,7 +68,8 @@ p code, li code { overflow-wrap: anywhere; }
 
 form label { display: block; font-weight: 600; font-size: 16px; margin: 16px 0 4px; }
 form input[type=text], form input[type=email], form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-form textarea { resize: vertical; }
+form textarea { resize: none; overflow: hidden; display: block; }
+.count { margin: 4px 0 0; text-align: right; color: var(--ink2); font-size: 14px; }
 button.btn { font: 600 16px var(--sans); cursor: pointer; }
 .send { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 8px; }
 #cf-status { color: var(--ink2); font-size: 16px; }
