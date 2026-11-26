@@ -16,16 +16,22 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, as GitHub recommends: the artifact is made in one, and the next one finds it a few seconds later. In one job the deploy
+# step sometimes asked for the artifact before GitHub listed it ("No artifacts named github-pages were found").
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
